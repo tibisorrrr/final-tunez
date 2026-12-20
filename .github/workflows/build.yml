@@ -1,0 +1,20 @@
+name: Build Tunez
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S Tunez -B build -A x64
+      - name: Build VST3
+        run: cmake --build build --config Release --target Tunez_VST3
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tunez-Windows-VST3
+          path: build/Tunez_artefacts/Release/VST3/
