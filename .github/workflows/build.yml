@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake -S Tunez -B build -A x64
+        run: cmake -B build -A x64
       - name: Build VST3
         run: cmake --build build --config Release --target Tunez_VST3
       - name: Upload plugin
